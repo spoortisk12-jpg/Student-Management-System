@@ -1,14 +1,11 @@
-def update_student():
+def delete_student():
     sid = input("Enter Student ID: ")
     students = read_students()
 
-    for s in students:
-        if s[0] == sid:
-            s[1] = input("Enter New Name: ")
-            s[2] = input("Enter New Age: ")
-            s[3] = input("Enter New Course: ")
-            write_students(students)
-            print("Student updated successfully!")
-            return
+    new_students = [s for s in students if s[0] != sid]
 
-    print("Student not found!")
+    if len(new_students) < len(students):
+        write_students(new_students)
+        print("Student deleted successfully!")
+    else:
+        print("Student not found!")
