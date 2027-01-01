@@ -1,11 +1,29 @@
-def delete_student():
-    sid = input("Enter Student ID: ")
-    students = read_students()
+def main():
+    while True:
+        print("\n===== STUDENT MANAGEMENT =====")
+        print("1. Add Student")
+        print("2. Display Students")
+        print("3. Search Student")
+        print("4. Update Student")
+        print("5. Delete Student")
+        print("6. Exit")
 
-    new_students = [s for s in students if s[0] != sid]
+        choice = input("Enter choice: ")
 
-    if len(new_students) < len(students):
-        write_students(new_students)
-        print("Student deleted successfully!")
-    else:
-        print("Student not found!")
+        if choice == "1":
+            add_student()
+        elif choice == "2":
+            display_students()
+        elif choice == "3":
+            search_student()
+        elif choice == "4":
+            update_student()
+        elif choice == "5":
+            delete_student()
+        elif choice == "6":
+            break
+        else:
+            print("Invalid choice!")
+
+if __name__ == "__main__":
+    main()
