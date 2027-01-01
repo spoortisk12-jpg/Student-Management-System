@@ -1,9 +1,11 @@
-def display_students():
+def search_student():
+    sid = input("Enter Student ID to search: ")
+
     students = read_students()
 
-    if not students:
-        print("No student records found!")
-        return
-
     for s in students:
-        print(s)
+        if s[0] == sid:
+            print("Student Found:", s)
+            return
+
+    print("Student not found!")
